@@ -23,7 +23,7 @@ produz as **3 partes** do sistema de progressão e atualiza o painel:
 - `doc/vault/historico/YYYY/mm/progresso/YYYY_mm_dd_prog.md` (controle)
 - `doc/vault/estado-atual.md` (cumulativo)
 
-Siga os moldes em `.opencode/templates/progressao/`.
+Siga os moldes em `doc/vault/templates/`.
 
 ## Meu papel neste projeto
 
@@ -147,13 +147,13 @@ Siga a skill **`git-flow`** — GitHub Flow + Conventional Commits:
 
 - Projeto: `FeedHub` — site que agrega notícias via RSS, discussões (Reddit) e posts (Bluesky), organizados por temas, com busca semântica (RAG) e TTS.
 - Estado atual: README + LICENSE + AGENTS.md; documentação das fases 01–08 no vault; ainda sem código.
-- Stack de estudo: Python/OOP (back); front/banco/hospedagem a definir.
+- Stack definida (Fase 3): Python/OOP com Django + HTMX, PostgreSQL (`pgvector`) e worker; hospedagem em revisão para homelab.
 - Remoto: christian-s-barbosa/FeedHub.
 - Documentação/anotações: Obsidian vault em `doc/vault/` (vai pro git junto com o projeto).
 - Licença: MIT.
 
 ## Pendências atuais (o foco de melhorias)
 
-- Definir a stack (framework backend, front, banco, hospedagem).
+- Fechar a Fase 3 (revisar infra para homelab + definir camadas, fluxos e modelagem de dados).
 - Definir estrutura de pacote/módulos e gerência de dependências.
 - Definir testes e ferramentas de qualidade (lint/type-check).

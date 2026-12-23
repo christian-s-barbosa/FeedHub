@@ -208,7 +208,7 @@ Critérios de aceite:
 
 | Decisão | Descartou | Motivo |
 |---------|-----------|--------|
-| Vínculo perfil Bluesky → tema por **palavras-chave** (MVP), evoluindo para **embeddings** (RAG) | Classifier ML treinado (não-LLM) | Regras determinísticas são baratas e explicáveis; embeddings reusam o vetorial/RF-11 sem dados rotulados; classifier exige rotulagem + treino + manutenção (alto custo p/ app pessoal) |
+| Vínculo perfil Bluesky → tema por **palavras-chave** (MVP), evoluindo para **embeddings** (RAG) | Classifier ML treinado (não-LLM) | Regras determinísticas são baratas e explicáveis; embeddings reusam o vetorial/RF-12 sem dados rotulados; classifier exige rotulagem + treino + manutenção (alto custo p/ app pessoal) |
 | Fonte Reddit = **subreddit** com filtro **upvotes (top) e recentes** | Busca por palavra-chave; subreddit sem filtro | Subreddit permite curar as melhores comunidades; filtro por relevância/recência |
 
 ## Perguntas em aberto

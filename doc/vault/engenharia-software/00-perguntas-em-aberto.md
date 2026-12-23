@@ -45,7 +45,7 @@ status: em uso
 ### PQ-07 — Como identificar o tema com um perfil do BlueSky?
 - **Status:** Resolvida
 - **Impactos:** RF-03, RF-05
-- **Decisão:** vínculo por **palavras-chave** (MVP); evoluir para **embeddings/similaridade semântica** com o RAG (RF-11). Não treinar classifier no MVP.
+- **Decisão:** vínculo por **palavras-chave** (MVP); evoluir para **embeddings/similaridade semântica** com o RAG (RF-12). Não treinar classifier no MVP.
 
 ### PQ-08 — Interações no BlueSky (threads/fio)
 - **Status:** Aberta
