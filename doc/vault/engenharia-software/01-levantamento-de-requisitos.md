@@ -41,8 +41,8 @@ separar o essencial (MVP) do secundário.
 | RF-05 | Cadastrar tema e fonte individualmente, pela interface                                                         | MVP        |
 | RF-06 | Cadastrar temas/fontes em massa via CSV                                                                        | Depois     |
 | RF-07 | Login do dono (acesso + edição de temas/fontes)                                                                | MVP        |
-| RF-08 | Emitir token temporário read-only para visitantes                                                              | Depois     |
-| RF-09 | Publicar o site em acesso público (dono sempre + visitantes via token)                                         | MVP        |
+| RF-08 | Modo demo público read-only em instância isolada (`DEMO_MODE=true`: banco de demonstração, sem edição, sem painel do worker e sem disparar geração de TTS) | Depois |
+| RF-09 | Publicar a instância demo em acesso público na AWS (EC2) para portfólio, mantendo a instância pessoal 100% privada no homelab | Depois |
 | RF-10 | Ouvir os textos como áudio: TTS gerado no backend + player próprio dentro do app/site                          | MVP        |
 | RF-12 | Busca semântica via banco vetorial + embeddings (RAG) — detalhar quando for implementado | Depois |
 | RF-13 | Painel de status do agendador/worker (fontes processadas, última execução, erros, heartbeat) | MVP |
@@ -52,11 +52,11 @@ separar o essencial (MVP) do secundário.
 | ID | Requisito | Tipo | Prioridade |
 |----|-----------|------|------------|
 | RNF-01 | Conteúdo atualizável por fonte (campo dinâmico). Padrão: Bluesky a cada 1h, Reddit a cada 1 dia, RSS manhã e noite | Desempenho/Frescura | MVP |
-| RNF-02 | Sem autenticação, sem acesso (proteção por login/token) | Segurança | MVP |
+| RNF-02 | Controle de acesso e isolamento: instância pessoal 100% privada via Tailscale + login do dono; instância demo (`DEMO_MODE=true`) isolada na AWS sem acesso ao homelab, bloqueando escrita, painel `RF-13` e geração de TTS | Segurança | MVP |
 | RNF-03 | Interface responsiva (adapta-se ao mobile) | Usabilidade | MVP |
-| RNF-04 | Token com expiração e restrito a leitura | Segurança | MVP |
-| RNF-05 | Site online constantemente (disponibilidade contínua) | Disponibilidade | MVP |
-| RNF-07 | Nunca ultrapassar os limites de uso do free tier | Custo | MVP |
+| RNF-04 | *(Descartado — substituído pela instância demo isolada read-only em `RF-08`/`RNF-02`)* | Segurança | — |
+| RNF-05 | Disponibilidade contínua no homelab (*best-effort* conforme energia/internet residencial, containers com `restart: unless-stopped`); instância demo monitorada na AWS quando ativa | Disponibilidade | MVP |
+| RNF-07 | Custo dentro do limite gratuito: uso diário custo zero no homelab + Google Drive; instância demo no Free Tier da AWS com alerta de custo (AWS Budgets) | Custo | MVP |
 | RNF-08 | Segurança de segredos: tokens e chaves de API nunca versionados, nem expostos no front-end ou em logs/respostas; geridos via variáveis de ambiente / secrets do hosting | Segurança | MVP |
 | RNF-09 | Desempenho: página/tema carrega em < 2s; busca/consulta retorna em < 1s (valores a confirmar) | Desempenho | MVP |
 | RNF-10 | Segurança: todo tráfego via HTTPS/TLS (nunca HTTP puro), inclusive no acesso por token | Segurança | MVP |
@@ -68,8 +68,8 @@ separar o essencial (MVP) do secundário.
 |---------|-----------|--------|
 | Frente social via Bluesky | X (Twitter) e Threads | API pública/gratuita (AT Protocol); X é paga e Threads é restrita à aprovação da Meta |
 | Organização por temas, com 3 seções separadas | Timeline única misturando tudo | Evita confusão entre tipos diferentes de conteúdo |
-| Acesso: dono sempre + token temporário read-only | Login público aberto | Uso pessoal; permite demonstrar a terceiros por um período |
-| Deploy público sempre-no-ar | Rodar apenas local | Necessário para uso contínuo e para o portfólio ser acessível |
+| Isolamento em 2 instâncias: pessoal privada no homelab (CasaOS + Tailscale) + demo pública somente leitura (`DEMO_MODE=true`) em AWS EC2 | Expor o homelab diretamente à internet; token temporário (`RF-08` original) | Zera o *blast radius* na rede doméstica (notebook com CasaOS não fica exposto), elimina gestão de tokens, permite praticar AWS no portfólio e mantém a demo leve |
+| Homelab privado no MVP + publicação da demo na AWS no *Depois* | VPS paga desde o início | Custo zero no uso diário (`RNF-07`), foco total em Python/OOP no MVP e uso consciente do Free Tier da AWS só quando o app estiver pronto |
 | Vínculo tema ↔ fonte: N:N (uma fonte serve a vários temas) | 1:N (fonte pertence a um só tema) | Flexibilidade: o mesmo site/perfil/subreddit alimenta vários temas |
 
 ## Perguntas em aberto
@@ -78,8 +78,8 @@ Perguntas desta fase — detalhes em [[00-perguntas-em-aberto]]:
 - [[00-perguntas-em-aberto|PQ-01]] Frequência de atualização — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-02]] Vínculo tema ↔ fonte — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-03]] Esquema/validação do CSV — *Aberta*
-- [[00-perguntas-em-aberto|PQ-04]] Onde hospedar + HTTPS/secrets — *Aberta*
-- [[00-perguntas-em-aberto|PQ-05]] Duração/UX do token — *Aberta*
+- [[00-perguntas-em-aberto|PQ-04]] Onde hospedar + HTTPS/secrets — *Resolvida (Homelab CasaOS + Demo AWS EC2)*
+- [[00-perguntas-em-aberto|PQ-05]] Duração/UX do token — *Descartada*
 
 ## Definição de pronto (fase concluída)
 

@@ -147,13 +147,13 @@ Siga a skill **`git-flow`** — GitHub Flow + Conventional Commits:
 
 - Projeto: `FeedHub` — site que agrega notícias via RSS, discussões (Reddit) e posts (Bluesky), organizados por temas, com busca semântica (RAG) e TTS.
 - Estado atual: README + LICENSE + AGENTS.md; documentação das fases 01–08 no vault; ainda sem código.
-- Stack definida (Fase 3): Python/OOP com Django + HTMX, PostgreSQL (`pgvector`) e worker; hospedagem em revisão para homelab.
+- Stack definida (Fase 3): Python/OOP com Django + HTMX, PostgreSQL (`pgvector`) e worker; 2 instâncias isoladas (Homelab CasaOS privado via Tailscale no MVP + Demo AWS EC2 com `DEMO_MODE=true` no Depois).
 - Remoto: christian-s-barbosa/FeedHub.
 - Documentação/anotações: Obsidian vault em `doc/vault/` (vai pro git junto com o projeto).
 - Licença: MIT.
 
 ## Pendências atuais (o foco de melhorias)
 
-- Fechar a Fase 3 (revisar infra para homelab + definir camadas, fluxos e modelagem de dados).
+- Fechar a Fase 3 (definir camadas, fluxos e modelagem de dados/contratos).
 - Definir estrutura de pacote/módulos e gerência de dependências.
 - Definir testes e ferramentas de qualidade (lint/type-check).

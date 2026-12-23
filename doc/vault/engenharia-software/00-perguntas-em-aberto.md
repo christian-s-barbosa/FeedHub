@@ -28,14 +28,14 @@ status: em uso
 - **Decisão:** — (aguarda; abrange colunas, formatos e como vincula linha a tema.)
 
 ### PQ-04 — Onde hospedar + HTTPS/secrets
-- **Status:** Resolvida (hosting) · HTTPS/secrets em andamento (reverse proxy, Fase 3)
+- **Status:** Resolvida (2 instâncias: Homelab CasaOS + Demo AWS EC2) · secrets em runtime na Fase 7
 - **Impactos:** Fase 3 (Arquitetura) · Fase 7 (Deploy)
-- **Decisão:** **Hetzner VPS** por enquanto (custo baixo, sempre online), com **migração para servidor próprio (self-host) em casa** no futuro. HTTPS/TLS e gestão de segredos ficam no tópico de reverse proxy/CI-CD.
+- **Decisão:** **duas instâncias isoladas** a partir da mesma imagem Docker: (1) **Instância Pessoal (MVP)** no **homelab próprio (notebook + CasaOS)**, 100% privada via **Tailscale Tailnet** (zero exposição pública); (2) **Instância Demo (Depois — `RF-08`/`RF-09`)** em **AWS EC2** isolada (sem acesso ao homelab), rodando leve com `DEMO_MODE=true` dentro do Free Tier + alerta de custo no AWS Budgets.
 
 ### PQ-05 — Duração/UX do token
-- **Status:** Aberta
+- **Status:** Descartada
 - **Impactos:** RF-08 · Fase 2/3
-- **Decisão:** — (aguarda — duração padrão e a UX de gerar o token.)
+- **Decisão:** descartada após substituir o esquema de token temporário por uma **instância demo pública isolada (`DEMO_MODE=true`)** somente leitura na AWS.
 
 ### PQ-06 — Fonte Reddit: subreddit ou busca por palavra-chave?
 - **Status:** Resolvida
@@ -57,10 +57,10 @@ status: em uso
 - **Impactos:** RF-05 · Design (Fase 4)
 - **Decisão:** — (aguarda — decidir se as interfaces de Tema e Fonte são uma só ou separadas.)
 
-### PQ-10 — Token: política de bloqueio por abuso
-- **Status:** Aberta
-- **Impactos:** RF-08
-- **Decisão:** — (aguarda — bloqueio **automático via rate-limit** ou **manual** (dono revoga).)
+### PQ-10 — Proteção contra abuso na instância demo pública
+- **Status:** Resolvida
+- **Impactos:** RF-08, RF-10, RF-13
+- **Decisão:** isolamento físico na **AWS EC2** (zero rota pro homelab) + **Security Groups** + **rate-limit** no nginx + `DEMO_MODE=true` (somente leitura no banco de exemplo, painel operacional `RF-13` desabilitado, escrita bloqueada e **TTS apenas de áudios pré-gerados/cacheados**, sem Piper/Worker rodando na demo).
 
 ### PQ-11 — Como servir o áudio do TTS (download vs streaming)
 - **Status:** Resolvida
