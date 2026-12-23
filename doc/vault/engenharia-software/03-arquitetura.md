@@ -1,8 +1,8 @@
 ---
 fase: 3
 titulo: Arquitetura
-data: 2026-09-02
-status: rascunho
+data: 2026-12-23
+status: validado
 milestone: Fase 3 — Arquitetura (#4)
 ---
 
@@ -81,7 +81,39 @@ A aplicação é dividida em **4 camadas** com dependência apontando de fora pa
   - **Cache miss (homelab, dono autenticado):** o artigo possui campo de estado de áudio (`none | pending | ready | error`) contra clique duplo. Se `none` (ou `error`), a View marca `pending`, enfileira `{"article_id": Y}` na fila `tts_jobs` e responde rápido *"Gerando áudio..."*; o **HTMX faz polling** até ficar `ready` e carregar o player.
   - **Cache miss (instância demo, `DEMO_MODE=true`):** **não enfileira** e informa indisponibilidade (evita DoS de CPU e mantém a EC2 sem Piper).
 
-> **Falta fechar nesta fase:** modelagem de dados e contratos (`#26`).
+### Modelagem de dados (#26)
+
+| Tabela | Papel | Campos-chave / Restrições |
+|---|---|---|
+| `auth_user` *(Django Auth)* | Login e permissões do dono (`RF-07`) | Nativo do Django (`auth_user`, `auth_group`, `auth_permission`) |
+| `topics` | Temas curados (`RF-04`, `RF-05`) | `id`, `name` *(UNIQUE)*, `slug` *(UNIQUE)*, `keywords` *(JSONB — para casamento do Bluesky `PQ-07`)* |
+| `sources` | Fontes cadastradas (`RF-01`..`03`, `RF-05`) | `id`, `source_type` (`rss\|reddit\|bluesky`), `identifier` *(URL / subreddit / handle)*, `name`, `language` (`pt-BR\|en`), `fetch_interval_minutes`, `is_active` · **`UNIQUE(source_type, identifier)`** |
+| `topic_sources` | Relação N:N `topics ↔ sources` (`PQ-02`) | `topic_id (FK)`, `source_id (FK)` · **PK composta** |
+| `content_items` | Conteúdo unificado (RSS / Reddit / Bluesky) | `id`, `source_id (FK)`, `source_type`, `external_id`, `title` *(nullable — Bluesky)*, `url`, `author`, `content`, `language` *(opcional, herda da fonte ou detectado para TTS)*, `published_at`, `metadata (JSONB)`, `audio_status` (`none\|pending\|ready\|error`), `audio_path` *(nullable)*, `created_at` · **`UNIQUE(source_id, external_id)`** *(idempotência)* |
+| `item_topics` | Relação N:N `content_items ↔ topics` | `item_id (FK)`, `topic_id (FK)` · **PK composta** (RSS/Reddit herdam de `topic_sources`; Bluesky recebe por palavras-chave `PQ-07`) |
+| `source_runs` + `worker_heartbeat` | Scheduler, erros e saúde do worker (`RF-13`) | `source_id (FK)`, `last_run_at`, `next_run_at`, `status` (`ok\|error\|running`), `last_error`, `snapshot_path` *(nullable)*; `worker_heartbeat` (`worker_name`, `last_seen_at`) |
+| `jobs` | Fila de tarefas no Postgres (`ingestion` / `tts_jobs`) | `id`, `queue_name`, `payload (JSONB)`, `status` (`pending\|running\|done\|failed`), `attempts`, `max_retries`, `next_retry_at` |
+
+> **Extensão futura (`RF-12` — RAG):** entra apenas uma tabela `content_chunks` com `FK → content_items.id` + coluna `embedding vector` (`pgvector`), sem alterar o modelo do MVP.
+
+### Contratos — rotas HTTP/HTMX e fronteiras internas (#26)
+
+#### Rotas HTTP / HTMX (camada de Entrada)
+
+| Grupo | Rotas | Acesso (Homelab) | Acesso (`DEMO_MODE=true`) |
+|---|---|---|---|
+| **Auth (`RF-07`)** | `GET/POST /login`, `POST /logout` | Público → autentica dono | Desabilitado (`403`/`404`) |
+| **Leitura (`RF-04`)** | `GET /`, `GET /topics/<slug>/` *(HTMX: filtros de seção/ordenação)*, `GET /items/<id>/` | Dono autenticado | Visitante (*read-only*) |
+| **TTS (`RF-10`)** | `POST /items/<id>/audio/` *(enfileira em `tts_jobs`)* | Dono autenticado | Bloqueado (`403`) |
+| **TTS Polling / Stream** | `GET /items/<id>/audio/status/` *(polling HTMX)* · `GET /media/audio/<file>` *(nginx `HTTP Range`)* | Dono autenticado | Visitante *(só áudios pré-gerados)* |
+| **Curadoria (`RF-05`)** | `GET/POST /manage/topics/...`, `GET/POST /manage/sources/...` *(futuro `RF-06`: `POST /manage/import-csv/`)* | Dono autenticado | Bloqueado (`403`) |
+| **Painel Worker (`RF-13`)** | `GET /manage/worker/` *(status das fontes, erros e heartbeat)* | Dono autenticado | Bloqueado (`403`/`404`) |
+
+#### Contratos internos entre camadas (detalhados na Fase 4)
+- **`SourceFetcher` (Adapter de coleta):** recebe a configuração da fonte e devolve `list[FetchedItem]` (núcleo comum + `metadata: dict`). RSS, Reddit e Bluesky implementam o mesmo contrato.
+- **`ContentRepository` / `SchedulerRepository`:** grava artigos de forma idempotente (`UNIQUE(source_id, external_id)`), atualiza `source_runs`/`worker_heartbeat` e consulta por tema/seção.
+- **`JobQueue`:** enfileira (`enqueue`) e consome (`claim` / `ack` / `fail_with_backoff`) jobs no PostgreSQL (`ingestion` e `tts_jobs`).
+- **`AudioGenerator` (TTS):** recebe texto + idioma (`pt-BR`/`en`) e grava o arquivo no cache local (implementado pelo Piper no homelab).
 
 ## Decisões e racional
 
@@ -109,6 +141,10 @@ A aplicação é dividida em **4 camadas** com dependência apontando de fora pa
 | **Backup (`RNF-11`):** `pg_dump` agendado (compactado) → **Google Drive via `rclone`** (fora do homelab) | Backup no mesmo disco do homelab; Hetzner Storage Box pago | Backup na mesma máquina morre junto; Google Drive via `rclone` é gratuito (`RNF-07`), automatizável e garante durabilidade offsite |
 | **Observabilidade/logs:** Docker log rotation (`json-file` + `max-size`) + logrotate no nginx; **uptime externo** via **UptimeRobot free** na EC2 demo (quando ativa); **AWS Budgets** (alerta de gasto); **sem Sentry** | Sentry self-host; Uptime Kuma no mesmo host | Monitor **externo** grátis avisa se a demo cair; AWS Budgets protege contra custos inesperados (`RNF-07`); log rotation evita disco cheio; erro/status do worker aparece no painel (`RF-13`, só na instância pessoal) |
 | **TTS: Piper** (self-hosted, grátis, leve em CPU, EN + pt-BR) — geração **assíncrona em fila dedicada (`tts_jobs`, `concurrency = 1`)** com estado `none \| pending \| ready \| error` (anti-clique duplo) e polling HTMX; na demo (`DEMO_MODE=true`), **não gera sob demanda** (reproduz apenas áudios pré-gerados no *seed*) | TTS cloud pago (OpenAI/ElevenLabs); rodar Piper síncrono na View Django (risco de 504 timeout); liberar geração na demo | Sem custo (`RNF-07`) e sem chave externa (`RNF-08`); fila dedicada evita travar Gunicorn/504 e impede lotes de RSS de atrasarem o áudio; estado evita duplicidade; travar na demo evita DoS de CPU (`PQ-10`) |
+| **Tabela unificada `content_items` + `metadata (JSONB)`** | 3 tabelas separadas (`rss_articles`, `reddit_discussions`, `bluesky_posts`) | Garante `FOREIGN KEY` única para TTS, Temas e futuro RAG (`pgvector`), mantém idempotência em uma só constraint (`UNIQUE(source_id, external_id)`) e facilita adicionar novas fontes (ex.: YouTube) sem criar tabelas/queries novas (OCP) |
+| **Tabela `item_topics` além de `topic_sources`** | Apenas `topic_sources` (vínculo só por fonte) | No Bluesky (`PQ-07`) um mesmo perfil posta sobre vários temas; vincular por item permite casar cada post por palavras-chave na ingestão e fazer 1 query uniforme e rápida na tela do tema (`RNF-09`) |
+| **Autenticação nativa do Django (`django.contrib.auth`)** | Criar tabelas de usuário/permissão do zero | Acelera entrega com segurança já auditada (hash de senha, sessões, permissões) |
+| **Ações mutáveis/custosas apenas via `POST` (com proteção CSRF do Django)** | Usar `GET` para exclusão ou geração de TTS | `GET` deve ser somente leitura/seguro; `POST` + CSRF protege contra *prefetch*, histórico do navegador e ataques CSRF |
 
 ## Perguntas em aberto
 
@@ -128,7 +164,7 @@ Lacunas de infra/DevOps identificadas na revisão (a detalhar na Fase 7):
 
 - [x] Stack definida e justificada
 - [x] Camadas e fluxos desenhados
-- [ ] Modelo de dados e contratos esboçados
+- [x] Modelo de dados e contratos esboçados
 
 ## Próximos passos
 
