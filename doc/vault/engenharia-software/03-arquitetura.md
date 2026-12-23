@@ -1,8 +1,8 @@
 ---
 fase: 3
 titulo: Arquitetura
-data: 2026-09-02
-status: rascunho
+data: 2026-12-23
+status: validado
 milestone: Fase 3 — Arquitetura (#4)
 ---
 
@@ -87,9 +87,9 @@ A aplicação é dividida em **4 camadas** com dependência apontando de fora pa
 |---|---|---|
 | `auth_user` *(Django Auth)* | Login e permissões do dono (`RF-07`) | Nativo do Django (`auth_user`, `auth_group`, `auth_permission`) |
 | `topics` | Temas curados (`RF-04`, `RF-05`) | `id`, `name` *(UNIQUE)*, `slug` *(UNIQUE)*, `keywords` *(JSONB — para casamento do Bluesky `PQ-07`)* |
-| `sources` | Fontes cadastradas (`RF-01`..`03`, `RF-05`) | `id`, `source_type` (`rss\|reddit\|bluesky`), `identifier` *(URL / subreddit / handle)*, `name`, `fetch_interval_minutes`, `is_active` · **`UNIQUE(source_type, identifier)`** |
+| `sources` | Fontes cadastradas (`RF-01`..`03`, `RF-05`) | `id`, `source_type` (`rss\|reddit\|bluesky`), `identifier` *(URL / subreddit / handle)*, `name`, `language` (`pt-BR\|en`), `fetch_interval_minutes`, `is_active` · **`UNIQUE(source_type, identifier)`** |
 | `topic_sources` | Relação N:N `topics ↔ sources` (`PQ-02`) | `topic_id (FK)`, `source_id (FK)` · **PK composta** |
-| `content_items` | Conteúdo unificado (RSS / Reddit / Bluesky) | `id`, `source_id (FK)`, `source_type`, `external_id`, `title` *(nullable — Bluesky)*, `url`, `author`, `content`, `published_at`, `metadata (JSONB)`, `audio_status` (`none\|pending\|ready\|error`), `audio_path` *(nullable)*, `created_at` · **`UNIQUE(source_id, external_id)`** *(idempotência)* |
+| `content_items` | Conteúdo unificado (RSS / Reddit / Bluesky) | `id`, `source_id (FK)`, `source_type`, `external_id`, `title` *(nullable — Bluesky)*, `url`, `author`, `content`, `language` *(opcional, herda da fonte ou detectado para TTS)*, `published_at`, `metadata (JSONB)`, `audio_status` (`none\|pending\|ready\|error`), `audio_path` *(nullable)*, `created_at` · **`UNIQUE(source_id, external_id)`** *(idempotência)* |
 | `item_topics` | Relação N:N `content_items ↔ topics` | `item_id (FK)`, `topic_id (FK)` · **PK composta** (RSS/Reddit herdam de `topic_sources`; Bluesky recebe por palavras-chave `PQ-07`) |
 | `source_runs` + `worker_heartbeat` | Scheduler, erros e saúde do worker (`RF-13`) | `source_id (FK)`, `last_run_at`, `next_run_at`, `status` (`ok\|error\|running`), `last_error`, `snapshot_path` *(nullable)*; `worker_heartbeat` (`worker_name`, `last_seen_at`) |
 | `jobs` | Fila de tarefas no Postgres (`ingestion` / `tts_jobs`) | `id`, `queue_name`, `payload (JSONB)`, `status` (`pending\|running\|done\|failed`), `attempts`, `max_retries`, `next_retry_at` |
@@ -114,8 +114,6 @@ A aplicação é dividida em **4 camadas** com dependência apontando de fora pa
 - **`ContentRepository` / `SchedulerRepository`:** grava artigos de forma idempotente (`UNIQUE(source_id, external_id)`), atualiza `source_runs`/`worker_heartbeat` e consulta por tema/seção.
 - **`JobQueue`:** enfileira (`enqueue`) e consome (`claim` / `ack` / `fail_with_backoff`) jobs no PostgreSQL (`ingestion` e `tts_jobs`).
 - **`AudioGenerator` (TTS):** recebe texto + idioma (`pt-BR`/`en`) e grava o arquivo no cache local (implementado pelo Piper no homelab).
-
-> **Falta fechar nesta fase:** revisão final e validação do documento (`#27`).
 
 ## Decisões e racional
 
