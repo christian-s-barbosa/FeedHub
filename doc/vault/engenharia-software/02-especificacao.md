@@ -125,37 +125,37 @@ Critérios de aceite (o foco é no **login** do usuário):
 | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AC-01 | Dado que o usuário é **dono**, **quando** ele digita as credenciais de administrador de forma correta, **então** o site o **autentica**, redireciona para a home **e habilita o acesso de edição** de temas e fontes. |
 | AC-02 | Dado que o usuário **não está autenticado**, **quando** acessa uma rota protegida (página de edição), **então** o sistema **bloqueia o acesso** e/ou redireciona para o login.                                        |
-| AC-03 | Dado que o usuário é **visitante** (com/sem token), **quando** ele tenta editar temas/fontes via API, **então** o sistema **nega a chamada (403)** e **registra a tentativa**.                                        |
+| AC-03 | Dado que a aplicação está em **modo demo (`DEMO_MODE=true`)** ou o usuário não está autenticado, **quando** tenta editar temas/fontes ou acessar o painel operacional (`RF-13`), **então** o sistema **nega a chamada (403/redireciona)** e **registra a tentativa**. |
 
 
 
 > Modelo: 1 caminho feliz + 2 casos de erro. Um AC por comportamento; variação de quantidade vai para os testes (fase 6).
 
-### RF-08 — Emitir token temporário read-only para visitantes
+### RF-08 — Modo demo público read-only em instância isolada (`DEMO_MODE=true`)
 
-> **Propósito:** permite mostrar o site a visitantes por um período, só leitura, sem que eles possam editar.
+> **Propósito:** permite demonstrar o FeedHub no portfólio a partir da mesma imagem Docker rodando com `DEMO_MODE=true` em uma instância isolada (AWS EC2), com banco próprio de demonstração, somente leitura e sem risco ao homelab.
 
-Critérios de aceite (o foco é no **gerenciamento** do visitante):
+Critérios de aceite (o foco é no **comportamento e travas** do `DEMO_MODE=true`):
 
-| ID    | Critério (Dado / Quando / Então)                                                                                                                                             |
-| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AC-01 | Dado que o dono quer emitir acesso, quando gera um token temporário, então cria um token com expiração e escopo read-only.                                                   |
-| AC-02 | Dado que o usuário é **visitante**, **quando** recebe o token de acesso do dono, **então** ele consegue se logar.                                                            |
-| AC-03 | Dado que o usuário é **visitante**, **quando** token expira, **então** ele será redirecionado à tela de login.                                                               |
-| AC-04 | Dado que o usuário é **visitante**, **quando** ele tenta acessar explicitamente as APIs de escrita, **então** o sistema **nega a chamada (403)** e **registra a tentativa**. |
+| ID    | Critério (Dado / Quando / Então)                                                                                                                                                                                    |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AC-01 | Dado o sistema rodando com `DEMO_MODE=true`, **quando** um visitante acessa o site sem login, **então** visualiza os temas e conteúdos do **banco de demonstração** em modo somente leitura.                        |
+| AC-02 | Dado o sistema rodando com `DEMO_MODE=true`, **quando** um visitante tenta acionar qualquer rota de **escrita** (criar/editar/excluir tema ou fonte) ou login administrativo, **então** o sistema **bloqueia a ação (403)** e registra a tentativa. |
+| AC-03 | Dado o sistema rodando com `DEMO_MODE=true`, **quando** um visitante tenta acessar o **painel do worker (`RF-13`)**, **então** o sistema **nega o acesso (403/404)**.                                                |
+| AC-04 | Dado o sistema rodando com `DEMO_MODE=true` em um artigo de demonstração, **quando** o áudio TTS **não está pré-gerado/cacheado**, **então** o sistema **não dispara nova geração de TTS** (reproduz apenas áudios já cacheados). |
 
-### RF-09 — Publicar o site em acesso público (dono sempre + visitantes via token)
+### RF-09 — Publicar a instância demo em acesso público na AWS (EC2)
 
-> **Propósito:** publica o FeedHub na internet (não fica só na sua máquina); você (dono) entra e gerencia sempre; visitantes só entram com token e não editam.
+> **Propósito:** publica a instância demo (`DEMO_MODE=true`) na AWS (EC2) para demonstração no portfólio via HTTPS, mantendo a instância pessoal 100% privada no homelab (CasaOS + Tailscale) e sem comunicação de rede entre os dois ambientes.
 
-Critérios de aceite (o foco é na **publicação e no acesso** ao site — conteúdo exige autenticação: dono ou token):
+Critérios de aceite (o foco é na **publicação e isolamento dos ambientes**):
 
 | ID    | Critério (Dado / Quando / Então)                                                                                                                                                                                          |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AC-01 | Dado o site publicado, **quando** qualquer pessoa acessa a URL pública, **então** o site responde e está no ar.                                                                                                                     |
-| AC-02 | Dado o **dono** autenticado, **quando** acessa o site, **então** tem acesso pleno (ver **e** editar temas/fontes).                                                                            |
-| AC-03 | Dado um **visitante** com **token válido**, **quando** acessa o site, **então** visualiza o conteúdo (**somente leitura**). |
-| AC-04 | Dado que alguém acessa **sem** login e **sem** token, **quando** tenta ver o conteúdo, **então** é redirecionado ao login e o conteúdo **não** é exibido.                      |
+| AC-01 | Dada a instância demo publicada na AWS (EC2), **quando** qualquer pessoa acessa a URL pública, **então** o site responde via HTTPS e exibe o ambiente de demonstração somente leitura.                                    |
+| AC-02 | Dada a instância pessoal no homelab (CasaOS), **quando** o dono acessa via **Tailscale Tailnet** autenticado, **então** tem acesso pleno (ver/editar temas e fontes, gerar TTS e ver o painel `RF-13`).                   |
+| AC-03 | Dada a instância pessoal no homelab, **quando** alguém tenta acessá-la pela internet pública (fora da Tailnet), **então** o servidor **não está exposto** (nenhuma porta pública aberta no roteador).                    |
+| AC-04 | Dada a instância demo na AWS, **quando** ocorre qualquer requisição nela, **então** não há nenhuma conexão ou dependência de rede com o homelab nem acesso aos dados pessoais do dono.                                    |
 
 
 > Modelo: 3 caminho feliz + 1 caso de erro. Um AC por comportamento; variação de quantidade vai para os testes (fase 6).
@@ -173,7 +173,8 @@ Critérios de aceite (o foco é na **geração e reprodução** do áudio via st
 
 
 
-| AC-03 | Dado que o usuário aciona "ouvir", **quando** a geração do TTS falha (texto muito longo ou erro no backend), **então** o sistema informa o erro e **não** reproduz o áudio. |
+| AC-03 | Dado que o dono aciona "ouvir", **quando** a geração do TTS falha (texto muito longo ou erro no backend), **então** o sistema informa o erro e **não** reproduz o áudio. |
+| AC-04 | Dado um **visitante** na instância demo (`DEMO_MODE=true`), **quando** acessa um artigo com áudio já pré-gerado/cacheado, **então** consegue reproduzir via streaming; **quando** o áudio não está cacheado, **não** dispara geração no backend. |
 
 > Modelo: 1 caminho feliz + 2 casos de erro. Um AC por comportamento; variação de quantidade vai para os testes (fase 6).
 
@@ -194,11 +195,11 @@ Critérios de aceite:
 | RNF | Medida (como verifico) |
 |-----|------------------------|
 | RNF-01 Frescura | fonte atualiza no intervalo padrão: Bluesky ≤ 1h; Reddit ≤ 24h; RSS manhã+noite (2x/dia). Verifico pelo timestamp da última atualização. |
-| RNF-02 Segurança de acesso | toda rota protegida sem credencial → 401/redireciona; nenhum conteúdo acessível sem autenticação. |
+| RNF-02 Controle de acesso e isolamento | instância pessoal inacessível fora da Tailnet e protegida por login do dono; instância demo (`DEMO_MODE=true`) bloqueia escrita/painel/geração TTS (403) e não possui rota de rede para o homelab. |
 | RNF-03 Responsiva | mobile-first: adapta de 320px até desktop, sem scroll horizontal; usável em 360×640. |
-| RNF-04 Token (expiração + read-only) | token expira em ≤ N dias (N a definir — PQ-05); qualquer escrita com token → 403. |
-| RNF-05 Disponibilidade | uptime ≥ 99% (meta); site responde na maioria das verificações (tensão com free tier — ver PQ-04). |
-| RNF-07 Custo (free tier) | consumo (banda, requisições, storage) sempre abaixo do limite free; alerta ≥ 80%. |
+| RNF-04 *(Descartado)* | substituído pelo isolamento da instância demo read-only (`RF-08` / `RNF-02`). |
+| RNF-05 Disponibilidade | homelab com `restart: unless-stopped` (*best-effort* conforme energia/internet local); instância demo na AWS monitorada via UptimeRobot free quando ativa. |
+| RNF-07 Custo (free tier / homelab) | homelab + Google Drive = R$ 0; instância demo na AWS dentro das cotas do Free Tier com alerta configurado no AWS Budgets (ex.: US$ 1). |
 | RNF-08 Segredos | nenhum token/chave em git/front/logs (varredura = 0); secrets só em variáveis de ambiente/secrets do hosting. |
 | RNF-09 Desempenho | página/tema < 2s; busca/consulta < 1s. |
 | RNF-10 HTTPS | toda requisição via HTTPS/TLS (certificado válido; nunca HTTP puro). |
@@ -208,7 +209,7 @@ Critérios de aceite:
 
 | Decisão | Descartou | Motivo |
 |---------|-----------|--------|
-| Vínculo perfil Bluesky → tema por **palavras-chave** (MVP), evoluindo para **embeddings** (RAG) | Classifier ML treinado (não-LLM) | Regras determinísticas são baratas e explicáveis; embeddings reusam o vetorial/RF-11 sem dados rotulados; classifier exige rotulagem + treino + manutenção (alto custo p/ app pessoal) |
+| Vínculo perfil Bluesky → tema por **palavras-chave** (MVP), evoluindo para **embeddings** (RAG) | Classifier ML treinado (não-LLM) | Regras determinísticas são baratas e explicáveis; embeddings reusam o vetorial/RF-12 sem dados rotulados; classifier exige rotulagem + treino + manutenção (alto custo p/ app pessoal) |
 | Fonte Reddit = **subreddit** com filtro **upvotes (top) e recentes** | Busca por palavra-chave; subreddit sem filtro | Subreddit permite curar as melhores comunidades; filtro por relevância/recência |
 
 ## Perguntas em aberto
@@ -218,7 +219,7 @@ Perguntas desta fase — detalhes em [[00-perguntas-em-aberto]]:
 - [[00-perguntas-em-aberto|PQ-07]] Perfil Bluesky → tema — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-08]] Interações no BlueSky (thread/fio) — *Aberta*
 - [[00-perguntas-em-aberto|PQ-09]] Interface de Cadastro (Tema/Fonte) — *Aberta*
-- [[00-perguntas-em-aberto|PQ-10]] Token: bloqueio por abuso — *Aberta*
+- [[00-perguntas-em-aberto|PQ-10]] Proteção contra abuso no modo demo — *Resolvida*
 
 
 ## Definição de pronto (fase concluída)
