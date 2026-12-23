@@ -60,7 +60,7 @@ status: em uso
 ### PQ-10 — Proteção contra abuso na instância demo pública
 - **Status:** Resolvida
 - **Impactos:** RF-08, RF-10, RF-13
-- **Decisão:** isolamento físico na **AWS EC2** (zero rota pro homelab) + **Security Groups** + **rate-limit** no nginx + `DEMO_MODE=true` (somente leitura no banco de exemplo, painel operacional `RF-13` desabilitado, escrita bloqueada e **TTS apenas de áudios pré-gerados/cacheados**, sem Piper/Worker rodando na demo).
+- **Decisão:** isolamento físico na **AWS EC2** (zero rota pro homelab) + **Security Groups** + **rate-limit** no nginx + `DEMO_MODE=true` (somente leitura, painel operacional `RF-13` desabilitado, escrita bloqueada, mini-worker restrito a 2–3 fontes públicas com retenção de 7 dias e **TTS apenas de áudios pré-gerados no *seed***, sem Piper rodando na demo).
 
 ### PQ-11 — Como servir o áudio do TTS (download vs streaming)
 - **Status:** Resolvida
