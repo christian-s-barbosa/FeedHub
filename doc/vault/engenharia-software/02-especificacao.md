@@ -217,8 +217,8 @@ Critérios de aceite:
 Perguntas desta fase — detalhes em [[00-perguntas-em-aberto]]:
 - [[00-perguntas-em-aberto|PQ-06]] Fonte Reddit (subreddit vs busca) — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-07]] Perfil Bluesky → tema — *Resolvida*
-- [[00-perguntas-em-aberto|PQ-08]] Interações no BlueSky (thread/fio) — *Aberta*
-- [[00-perguntas-em-aberto|PQ-09]] Interface de Cadastro (Tema/Fonte) — *Aberta*
+- [[00-perguntas-em-aberto|PQ-08]] Interações no BlueSky (thread/fio) — *Resolvida*
+- [[00-perguntas-em-aberto|PQ-09]] Interface de Cadastro (Tema/Fonte) — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-10]] Proteção contra abuso no modo demo — *Resolvida*
 
 

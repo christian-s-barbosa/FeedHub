@@ -77,7 +77,7 @@ separar o essencial (MVP) do secundário.
 Perguntas desta fase — detalhes em [[00-perguntas-em-aberto]]:
 - [[00-perguntas-em-aberto|PQ-01]] Frequência de atualização — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-02]] Vínculo tema ↔ fonte — *Resolvida*
-- [[00-perguntas-em-aberto|PQ-03]] Esquema/validação do CSV — *Aberta*
+- [[00-perguntas-em-aberto|PQ-03]] Esquema/validação do CSV — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-04]] Onde hospedar + HTTPS/secrets — *Resolvida (Homelab CasaOS + Demo AWS EC2)*
 - [[00-perguntas-em-aberto|PQ-05]] Duração/UX do token — *Descartada*
 

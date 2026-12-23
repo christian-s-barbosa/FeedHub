@@ -23,9 +23,9 @@ status: em uso
 - **Decisão:** N:N — uma fonte (RSS/site, subreddit ou perfil) pode pertencer a vários temas.
 
 ### PQ-03 — Esquema/validação do CSV
-- **Status:** Aberta
+- **Status:** Resolvida
 - **Impactos:** RF-06 · Design (Fase 4)
-- **Decisão:** — (aguarda; abrange colunas, formatos e como vincula linha a tema.)
+- **Decisão:** 1 par `tema + fonte` por linha com cabeçalho obrigatório `topic_name,source_type,identifier,source_name,language,fetch_interval_minutes`. Cria o tema se não existir, reaproveita a fonte se já existir (idempotente, adicionando o vínculo em `topic_sources`) e devolve relatório de sucessos + erros por linha.
 
 ### PQ-04 — Onde hospedar + HTTPS/secrets
 - **Status:** Resolvida (2 instâncias: Homelab CasaOS + Demo AWS EC2) · secrets em runtime na Fase 7
@@ -48,14 +48,14 @@ status: em uso
 - **Decisão:** vínculo por **palavras-chave** (MVP); evoluir para **embeddings/similaridade semântica** com o RAG (RF-12). Não treinar classifier no MVP.
 
 ### PQ-08 — Interações no BlueSky (threads/fio)
-- **Status:** Aberta
+- **Status:** Resolvida
 - **Impactos:** RF-03
-- **Decisão:** — (aguarda — por limitação de caracteres e uso de threads, avaliar recuperar o **fio (thread)** principal do post.)
+- **Decisão:** no MVP coleta apenas a **postagem inicial** do perfil (sem respostas, economizando chamadas na API); evolução futura opcional para concatenar auto-respostas do próprio autor (fio), mantendo respostas de terceiros descartadas.
 
 ### PQ-09 — Interface de Cadastro (Tema e Fonte juntas?)
-- **Status:** Aberta
+- **Status:** Resolvida
 - **Impactos:** RF-05 · Design (Fase 4)
-- **Decisão:** — (aguarda — decidir se as interfaces de Tema e Fonte são uma só ou separadas.)
+- **Decisão:** **telas separadas** (CRUD de Temas com `keywords` e CRUD de Fontes com checkboxes de temas para refletir N:N), com botão-atalho `+ Nova fonte` dentro da página de cada tema já pré-selecionando o tema atual.
 
 ### PQ-10 — Proteção contra abuso na instância demo pública
 - **Status:** Resolvida
