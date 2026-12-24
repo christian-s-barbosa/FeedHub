@@ -59,7 +59,7 @@ separar o essencial (MVP) do secundário.
 | RNF-07 | Custo dentro do limite gratuito: uso diário custo zero no homelab + Google Drive; instância demo no Free Tier da AWS com alerta de custo (AWS Budgets) | Custo | MVP |
 | RNF-08 | Segurança de segredos: tokens e chaves de API nunca versionados, nem expostos no front-end ou em logs/respostas; geridos via variáveis de ambiente / secrets do hosting | Segurança | MVP |
 | RNF-09 | Desempenho: página/tema carrega em < 2s; busca/consulta retorna em < 1s (valores a confirmar) | Desempenho | MVP |
-| RNF-10 | Segurança: todo tráfego via HTTPS/TLS (nunca HTTP puro), inclusive no acesso por token | Segurança | MVP |
+| RNF-10 | Segurança: todo tráfego via HTTPS/TLS (nunca HTTP puro), tanto no homelab (`tailscale serve`) quanto na instância demo | Segurança | MVP |
 | RNF-11 | Durabilidade: a curadoria (temas/fontes/associações) tem backup/export periódico | Durabilidade | MVP |
 
 ## Decisões e racional
@@ -77,7 +77,7 @@ separar o essencial (MVP) do secundário.
 Perguntas desta fase — detalhes em [[00-perguntas-em-aberto]]:
 - [[00-perguntas-em-aberto|PQ-01]] Frequência de atualização — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-02]] Vínculo tema ↔ fonte — *Resolvida*
-- [[00-perguntas-em-aberto|PQ-03]] Esquema/validação do CSV — *Aberta*
+- [[00-perguntas-em-aberto|PQ-03]] Esquema/validação do CSV — *Resolvida*
 - [[00-perguntas-em-aberto|PQ-04]] Onde hospedar + HTTPS/secrets — *Resolvida (Homelab CasaOS + Demo AWS EC2)*
 - [[00-perguntas-em-aberto|PQ-05]] Duração/UX do token — *Descartada*
 
