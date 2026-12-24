@@ -1,6 +1,6 @@
 ﻿---
 tipo: index
-atualizado: 2026-12-23
+atualizado: 2026-12-24
 ---
 
 # FeedHub
@@ -30,6 +30,11 @@ atualizado: 2026-12-23
 - [[historico/2026/09/2026_09_02_Progresso|2026_09_02_Progresso]]
 - [[historico/2026/09/2026_09_02_Progresso_2|2026_09_02_Progresso_2]]
 - [[historico/2026/09/2026_09_04_Progresso|2026_09_04_Progresso]]
+
+## historico/2026/12
+- [[historico/2026/12/avaliacao/2026_12_24|2026_12_24]]
+- [[historico/2026/12/observacoes/2026_12_24|2026_12_24]]
+- [[historico/2026/12/progresso/2026_12_24_prog|2026_12_24_prog]]
 
 ## historico/retrospectivas
 - [[historico/retrospectivas/fase-3|fase-3]]
