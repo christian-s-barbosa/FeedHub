@@ -11,6 +11,9 @@ atualizado: 2026-12-23
 ## anotacoes
 - [[anotacoes/Engenharia|Engenharia]]
 
+## design
+- [[design/ui-ux|ui-ux]]
+
 ## engenharia-software
 - [[engenharia-software/00-perguntas-em-aberto|00-perguntas-em-aberto]]
 - [[engenharia-software/01-levantamento-de-requisitos|01-levantamento-de-requisitos]]

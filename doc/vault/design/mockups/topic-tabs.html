@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kindle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedHub — Python &amp; Engenharia (Abas)</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body data-mode="owner">
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span><strong>Protótipo UI/UX</strong> · Tela 3A: Tema com <strong>Abas HTMX</strong> (`/topics/python-engenharia/`)</span>
+      <div class="preview-controls">
+        <a href="vibe-1-editorial.html">Ver Vibe 1 Editorial →</a>
+        <span>| Tema:</span>
+        <button type="button" data-set-theme="kindle" class="active">Kindle Sépia</button>
+        <button type="button" data-set-theme="light">Claro</button>
+        <button type="button" data-set-theme="dark">Noturno</button>
+        <span>| Visão:</span>
+        <button type="button" data-set-mode="owner" class="active">Dono</button>
+        <button type="button" data-set-mode="demo">Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-banner">
+    <strong>Modo Demo (somente leitura)</strong> — Apenas fontes públicas de demonstração; áudios disponíveis somente para artigos pré-gerados.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">FeedHub</a>
+      <nav class="nav-links">
+        <a href="index.html" class="current">Temas</a>
+        <a href="manage-topics.html" class="owner-only">Gerenciar Temas</a>
+        <a href="manage-sources.html" class="owner-only">Fontes</a>
+        <a href="worker-panel.html" class="owner-only">Worker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <div class="page-head">
+      <div>
+        <p class="subtitle"><a href="index.html">← Todos os temas</a></p>
+        <h1>Python &amp; Engenharia</h1>
+        <p class="subtitle">Keywords Bluesky: <code>python</code>, <code>django</code>, <code>arquitetura</code>, <code>oop</code></p>
+      </div>
+      <div class="actions-row owner-only">
+        <a class="btn" href="manage-sources.html">+ Nova fonte neste tema</a>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab-target="panel-rss"><span>Notícias RSS</span><span class="badge rss">12</span></button>
+      <button type="button" class="tab-btn" data-tab-target="panel-reddit"><span>Reddit</span><span class="badge reddit">8</span></button>
+      <button type="button" class="tab-btn" data-tab-target="panel-bsky"><span>Bluesky</span><span class="badge bsky">0</span></button>
+    </div>
+
+    <!-- Aba RSS -->
+    <section id="panel-rss" class="tab-panel active">
+      <div class="toolbar">
+        <span>Mostrando 1–20 de 12 artigos</span>
+        <span>Ordenação: <strong>Mais recentes</strong></span>
+      </div>
+
+      <div class="item-list">
+        <article class="card feed-item">
+          <div class="meta-line">
+            <span class="badge rss">RSS · Real Python</span>
+            <span>Hoje, 08:15</span>
+            <span class="badge ok">Áudio pronto</span>
+          </div>
+          <h3><a href="article.html">Typing Protocols vs ABCs em Python moderno: quando escolher cada um</a></h3>
+          <p class="feed-excerpt">Uma comparação prática sobre tipagem estrutural, inversão de dependência e testes unitários sem banco de dados usando dataclasses imutáveis...</p>
+          <div class="meta-line">
+            <span>Por Ana Oliveira</span>
+            <span>· <a href="article.html">Ler no FeedHub</a></span>
+          </div>
+        </article>
+
+        <article class="card feed-item">
+          <div class="meta-line">
+            <span class="badge rss">RSS · Blog PostgreSQL</span>
+            <span>Ontem, 20:02</span>
+            <span class="badge">Sem áudio</span>
+          </div>
+          <h3><a href="article.html">Usando FOR UPDATE SKIP LOCKED para filas confiáveis sem broker separado</a></h3>
+          <p class="feed-excerpt">Como substituir filas pesadas em RAM por tabelas transacionais no PostgreSQL com isolamento de locks, retries com backoff e limpeza periódica...</p>
+          <div class="meta-line">
+            <span>Por Lucas Martins</span>
+            <span>· <a href="article.html">Ler no FeedHub</a></span>
+          </div>
+        </article>
+      </div>
+
+      <div class="pagination">
+        <button class="btn secondary small" type="button" disabled>← Anterior</button>
+        <span>Página 1 de 1</span>
+        <button class="btn secondary small" type="button" disabled>Próxima →</button>
+      </div>
+    </section>
+
+    <!-- Aba Reddit -->
+    <section id="panel-reddit" class="tab-panel">
+      <div class="toolbar">
+        <span>Mostrando 1–8 de 8 discussões</span>
+        <div class="actions-row">
+          <button type="button" class="btn small">Top upvotes</button>
+          <button type="button" class="btn secondary small">Recentes</button>
+        </div>
+      </div>
+
+      <div class="item-list">
+        <article class="card feed-item">
+          <div class="meta-line">
+            <span class="badge reddit">r/django</span>
+            <span class="badge">▲ 428 upvotes</span>
+            <span>47 comentários · Ontem</span>
+          </div>
+          <h3><a href="article.html">Django + HTMX + PicoCSS em produção para apps solo: relato após 1 ano</a></h3>
+          <p class="feed-excerpt">Troquei React por templates Django + HTMX e cortei o tempo de build e consumo de memória pela metade. O único cuidado real foi configurar CSP estrita com hx-disable...</p>
+        </article>
+
+        <article class="card feed-item">
+          <div class="meta-line">
+            <span class="badge reddit">r/Python</span>
+            <span class="badge">▲ 312 upvotes</span>
+            <span>63 comentários · Há 2 dias</span>
+          </div>
+          <h3><a href="article.html">Experiência migrando do Poetry para o uv em Dockerfiles multi-stage</a></h3>
+          <p class="feed-excerpt">Nossos builds caíram de 3 minutos para 18 segundos usando uv.lock e imagem slim com usuário não-root...</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Aba Bluesky (demonstrando Estado Vazio RF-04 AC-03) -->
+    <section id="panel-bsky" class="tab-panel">
+      <div class="empty-state">
+        <p><strong>Nenhum post do Bluesky casou com as palavras-chave deste tema ainda.</strong></p>
+        <p class="subtitle">Assim que um perfil vinculado postar sobre <code>python</code>, <code>django</code>, <code>arquitetura</code> ou <code>oop</code>, ele aparecerá aqui.</p>
+        <p class="owner-only"><a class="btn secondary small" href="manage-sources.html">Vincular perfil do Bluesky</a></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

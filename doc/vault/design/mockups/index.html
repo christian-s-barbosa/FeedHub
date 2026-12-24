@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kindle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedHub — Home (Temas)</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body data-mode="owner">
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span><strong>Protótipo UI/UX</strong> · Tela 2 de 7: Home (`/`)</span>
+      <div class="preview-controls">
+        <span>Tema:</span>
+        <button type="button" data-set-theme="kindle" class="active">Kindle Sépia</button>
+        <button type="button" data-set-theme="light">Claro</button>
+        <button type="button" data-set-theme="dark">Noturno</button>
+        <span>| Visão:</span>
+        <button type="button" data-set-mode="owner" class="active">Homelab (Dono)</button>
+        <button type="button" data-set-mode="demo">AWS Demo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-banner">
+    <strong>Modo Demo (somente leitura)</strong> — Instância pública isolada na AWS com fontes de demonstração. Edição, painel do worker e geração sob demanda de TTS ficam desabilitados.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">FeedHub</a>
+      <nav class="nav-links">
+        <a href="index.html" class="current">Temas</a>
+        <a href="manage-topics.html" class="owner-only">Gerenciar Temas</a>
+        <a href="manage-sources.html" class="owner-only">Fontes</a>
+        <a href="worker-panel.html" class="owner-only">Worker</a>
+        <a href="login.html" class="owner-only">Sair</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Seus Temas</h1>
+        <p class="subtitle">Leitura focada, organizada por assunto — notícias RSS, discussões do Reddit e posts do Bluesky.</p>
+      </div>
+      <div class="actions-row owner-only">
+        <a class="btn" href="manage-topics.html">+ Novo Tema</a>
+        <a class="btn secondary" href="manage-sources.html">+ Nova Fonte</a>
+      </div>
+    </div>
+
+    <section class="topic-grid">
+      <article class="card topic-card">
+        <h2><a href="topic-tabs.html">Python &amp; Engenharia</a></h2>
+        <p class="subtitle">Arquitetura, Django, OOP, testes e boas práticas de backend.</p>
+        <div class="stat-row">
+          <span class="badge rss">12 RSS</span>
+          <span class="badge reddit">8 Reddit</span>
+          <span class="badge bsky">15 Bluesky</span>
+        </div>
+        <div class="meta-line">
+          <span>Atualizado há 24 min</span>
+          <span>· <a href="vibe-1-editorial.html">Ver Vibe 1 Editorial</a></span>
+          <span>· <a href="topic-tabs.html">Ver Abas</a></span>
+        </div>
+      </article>
+
+      <article class="card topic-card">
+        <h2><a href="topic-tabs.html">Segurança &amp; Cloud</a></h2>
+        <p class="subtitle">AppSec, OWASP, Linux, homelab, Docker e AWS na prática.</p>
+        <div class="stat-row">
+          <span class="badge rss">9 RSS</span>
+          <span class="badge reddit">5 Reddit</span>
+          <span class="badge bsky">7 Bluesky</span>
+        </div>
+        <div class="meta-line">
+          <span>Atualizado há 1h</span>
+          <span>· <a href="topic-tabs.html">Abrir (Abas)</a></span>
+        </div>
+      </article>
+
+      <article class="card topic-card">
+        <h2><a href="topic-tabs.html">IA &amp; Sistemas Distribuídos</a></h2>
+        <p class="subtitle">RAG, bancos vetoriais, filas transacionais e engenharia de dados.</p>
+        <div class="stat-row">
+          <span class="badge rss">6 RSS</span>
+          <span class="badge reddit">11 Reddit</span>
+          <span class="badge bsky">4 Bluesky</span>
+        </div>
+        <div class="meta-line">
+          <span>Atualizado há 2h</span>
+          <span>· <a href="topic-tabs.html">Abrir (Abas)</a></span>
+        </div>
+      </article>
+
+      <article class="card topic-card owner-only">
+        <h2><a href="topic-tabs.html">Homelab &amp; Self-Hosting</a></h2>
+        <p class="subtitle">CasaOS, Tailscale, backups offsite e hardware enxuto.</p>
+        <div class="stat-row">
+          <span class="badge rss">4 RSS</span>
+          <span class="badge reddit">6 Reddit</span>
+          <span class="badge bsky">0 Bluesky</span>
+        </div>
+        <div class="meta-line">
+          <span>Atualizado hoje, 08:00</span>
+          <span>· <a href="topic-tabs.html">Abrir (Abas)</a></span>
+        </div>
+      </article>
+    </section>
+
+    <section class="card mt-lg" aria-label="Mapa de telas do protótipo">
+      <strong>Navegação rápida por todas as 7 telas do protótipo:</strong>
+      <div class="actions-row mt-sm">
+        <a class="btn secondary small" href="login.html">1. Login</a>
+        <a class="btn small" href="index.html">2. Home (Temas)</a>
+        <a class="btn secondary small" href="vibe-1-editorial.html">3. Tema Editorial + Player</a>
+        <a class="btn secondary small" href="topic-tabs.html">3B. Tema (Abas Mobile)</a>
+        <a class="btn secondary small" href="article.html">4. Leitura + TTS</a>
+        <a class="btn secondary small" href="manage-topics.html">5. Gerenciar Temas</a>
+        <a class="btn secondary small" href="manage-sources.html">6. Gerenciar Fontes</a>
+        <a class="btn secondary small" href="worker-panel.html">7. Painel Worker</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>FeedHub · Protótipo UI/UX (Tema Kindle Sépia · Vibe 1 Editorial)</span>
+    <span><a href="vibe-1-editorial.html">Ver Design Oficial (Vibe 1)</a></span>
+  </footer>
+</body>
+</html>

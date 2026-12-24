@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kindle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedHub — Gerenciar Temas</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body data-mode="owner">
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span><strong>Protótipo UI/UX</strong> · Tela 5 de 7: Gestão de Temas (`/manage/topics/` — somente Dono)</span>
+      <div class="preview-controls">
+        <a href="index.html">← Home</a>
+        <span>| Tema:</span>
+        <button type="button" data-set-theme="kindle" class="active">Kindle Sépia</button>
+        <button type="button" data-set-theme="light">Claro</button>
+        <button type="button" data-set-theme="dark">Noturno</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">FeedHub</a>
+      <nav class="nav-links">
+        <a href="index.html">Temas</a>
+        <a href="manage-topics.html" class="current">Gerenciar Temas</a>
+        <a href="manage-sources.html">Fontes</a>
+        <a href="worker-panel.html">Worker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Gerenciar Temas</h1>
+        <p class="subtitle">Crie e edite seus temas e as palavras-chave usadas para classificar posts do Bluesky (PQ-07).</p>
+      </div>
+      <a class="btn secondary" href="manage-sources.html">Ir para Fontes →</a>
+    </div>
+
+    <div class="split-manage">
+      <section class="card">
+        <h2>Novo / Editar Tema</h2>
+        <form action="#" method="post">
+          <div class="form-group">
+            <label for="topic-name">Nome do tema</label>
+            <input id="topic-name" type="text" placeholder="Ex.: Python &amp; Engenharia">
+            <span class="form-help">Obrigatório e único (RF-05 AC-04).</span>
+          </div>
+
+          <div class="form-group">
+            <label for="topic-keywords">Palavras-chave (Bluesky)</label>
+            <textarea id="topic-keywords" rows="3" placeholder="python, django, arquitetura, oop, pytest"></textarea>
+            <span class="form-help">Separadas por vírgula (máx. 50 termos; busca exata por palavra com \b).</span>
+          </div>
+
+          <button class="btn" type="submit">Salvar Tema</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Temas Cadastrados (4)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tema</th>
+                <th>Keywords (Bluesky)</th>
+                <th>Fontes</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Tema"><strong>Python &amp; Engenharia</strong></td>
+                <td data-label="Keywords (Bluesky)"><code>python</code>, <code>django</code>, <code>oop</code>, <code>arquitetura</code></td>
+                <td data-label="Fontes">7 fontes</td>
+                <td data-label="Ações" class="actions-row">
+                  <button type="button" class="btn secondary small">Editar</button>
+                  <button type="button" class="btn danger small">Excluir</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Tema"><strong>Segurança &amp; Cloud</strong></td>
+                <td data-label="Keywords (Bluesky)"><code>appsec</code>, <code>owasp</code>, <code>aws</code>, <code>docker</code></td>
+                <td data-label="Fontes">5 fontes</td>
+                <td data-label="Ações" class="actions-row">
+                  <button type="button" class="btn secondary small">Editar</button>
+                  <button type="button" class="btn danger small">Excluir</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Tema"><strong>IA &amp; Sistemas Distribuídos</strong></td>
+                <td data-label="Keywords (Bluesky)"><code>rag</code>, <code>pgvector</code>, <code>llm</code>, <code>postgres</code></td>
+                <td data-label="Fontes">4 fontes</td>
+                <td data-label="Ações" class="actions-row">
+                  <button type="button" class="btn secondary small">Editar</button>
+                  <button type="button" class="btn danger small">Excluir</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Tema"><strong>Homelab &amp; Self-Hosting</strong></td>
+                <td data-label="Keywords (Bluesky)"><code>casaos</code>, <code>tailscale</code>, <code>homelab</code></td>
+                <td data-label="Fontes">3 fontes</td>
+                <td data-label="Ações" class="actions-row">
+                  <button type="button" class="btn secondary small">Editar</button>
+                  <button type="button" class="btn danger small">Excluir</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

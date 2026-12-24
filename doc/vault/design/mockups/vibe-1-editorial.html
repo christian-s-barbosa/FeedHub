@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kindle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedHub — Vibe 1: Editorial Revista &amp; Kindle</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vibe-1-editorial.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body data-mode="owner" class="has-docked-player">
+  <div class="vibe-switch">
+    <div class="vibe-switch-inner">
+      <span><strong>FeedHub · Design Oficial (Vibe 1 Editorial + Player Persistente)</strong></span>
+      <div class="vibe-controls">
+        <a class="pill" href="index.html">Outras Telas</a>
+        <span>|</span>
+        <button type="button" data-set-theme="kindle" class="active">Kindle Sépia</button>
+        <button type="button" data-set-theme="light">Claro</button>
+        <button type="button" data-set-theme="dark">Noturno</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-top">
+      <a class="brand-lockup" href="vibe-1-editorial.html">
+        <img src="logo.svg" alt="FeedHub" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">FeedHub</span>
+          <span class="brand-tagline">Curadoria Pessoal de Leitura</span>
+        </span>
+      </a>
+      <a class="btn-editorial" href="manage-sources.html">+ Nova Fonte</a>
+    </div>
+
+    <nav class="masthead-nav" aria-label="Navegação principal">
+      <a href="vibe-1-editorial.html" class="current">Python &amp; Engenharia</a>
+      <a href="#">Segurança &amp; Cloud</a>
+      <a href="#">IA &amp; Distribuídos</a>
+      <a href="manage-topics.html">Gerenciar</a>
+      <a href="worker-panel.html">Worker</a>
+      <span class="edition-date">Quarta-feira · Edição Pessoal</span>
+    </nav>
+  </header>
+
+  <main class="editorial">
+    <div class="topic-hero">
+      <div>
+        <span class="eyebrow">Caderno Temático</span>
+        <h1>Python &amp; Engenharia</h1>
+        <p>Artigos curados via RSS, discussões selecionadas no Reddit e notas do Bluesky.</p>
+      </div>
+    </div>
+
+    <div class="editorial-tabs" role="tablist">
+      <button type="button" class="editorial-tab active" data-tab-target="v1-rss">
+        <span>Notícias RSS</span><span class="count-pill">12</span>
+      </button>
+      <button type="button" class="editorial-tab" data-tab-target="v1-reddit">
+        <span>Reddit</span><span class="count-pill">8</span>
+      </button>
+      <button type="button" class="editorial-tab" data-tab-target="v1-bsky">
+        <span>Bluesky</span><span class="count-pill">15</span>
+      </button>
+    </div>
+
+    <!-- Aba RSS -->
+    <section id="v1-rss" class="tab-panel active">
+      <article class="lead-story">
+        <span class="eyebrow rss">Destaque RSS · Real Python</span>
+        <h2><a href="article.html">Typing Protocols vs ABCs em Python moderno: construindo fronteiras limpas sem acoplamento</a></h2>
+        <p class="lead-excerpt">
+          Uma análise prática sobre como manter regras de domínio em Python puro, isolar frameworks web nas bordas e escrever testes unitários que rodam em milissegundos usando dataclasses imutáveis e injeção de dependência.
+        </p>
+
+        <div class="audio-strip" aria-label="Prévia do player TTS">
+          <button type="button" class="play-circle" aria-label="Ouvir artigo">▶</button>
+          <div class="audio-track">
+            <div class="audio-meta">
+              <span>Ouvir artigo · Piper TTS (pt-BR)</span>
+              <span>01:24 / 04:12</span>
+            </div>
+            <div class="progress-rail"><div class="progress-fill"></div></div>
+          </div>
+          <span class="tag-ok">Em cache</span>
+        </div>
+
+        <div class="story-foot">
+          <span>Por <strong>Ana Oliveira</strong> · Hoje, 08:15 · 6 min de leitura</span>
+          <a href="article.html">Continuar leitura →</a>
+        </div>
+      </article>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <span class="eyebrow rss">Blog PostgreSQL</span>
+          <h3><a href="article.html">Filas transacionais com FOR UPDATE SKIP LOCKED em hardware modesto</a></h3>
+          <p>Como eliminar brokers pesados em RAM mantendo durabilidade ACID, retries com backoff e concorrência controlada no próprio banco relacional.</p>
+          <div class="story-foot">
+            <span>Lucas Martins · Ontem</span>
+            <a href="article.html">Ler →</a>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <span class="eyebrow rss">Django News</span>
+          <h3><a href="article.html">Autenticação Fail-Closed com LoginRequiredMiddleware no Django 5.1</a></h3>
+          <p>Por que inverter a lógica de permissão por padrão elimina vazamentos silenciosos de rotas internas e simplifica auditorias de segurança.</p>
+          <div class="story-foot">
+            <span>Marina Costa · Há 2 dias</span>
+            <span class="tag-ok">Áudio pronto</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Aba Reddit -->
+    <section id="v1-reddit" class="tab-panel">
+      <div class="story-grid">
+        <article class="story-card reddit">
+          <span class="eyebrow reddit">r/django · ▲ 428 upvotes</span>
+          <h3><a href="article.html">Django + HTMX em produção para projetos solo: o que funcionou após 1 ano</a></h3>
+          <p>Cortamos o tempo de build e o consumo de memória pela metade abandonando SPA pesada. O segredo foi CSP estrita com hx-disable no conteúdo externo.</p>
+          <div class="story-foot">
+            <span>47 comentários · Ontem</span>
+            <a href="article.html">Abrir discussão →</a>
+          </div>
+        </article>
+
+        <article class="story-card reddit">
+          <span class="eyebrow reddit">r/Python · ▲ 312 upvotes</span>
+          <h3><a href="article.html">Migrando Dockerfiles multi-stage de Poetry para uv: de 3 min para 18s</a></h3>
+          <p>Relato completo usando uv.lock congelado, usuário não-root e auditoria semanal automática de CVEs com pip-audit no GitHub Actions.</p>
+          <div class="story-foot">
+            <span>63 comentários · Há 2 dias</span>
+            <a href="article.html">Abrir discussão →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Aba Bluesky -->
+    <section id="v1-bsky" class="tab-panel">
+      <div class="story-grid">
+        <article class="story-card bsky">
+          <span class="eyebrow bsky">@python-eng.bsky.social · Há 35 min</span>
+          <h3><a href="article.html">Nota rápida sobre Strategy Pattern em Python</a></h3>
+          <p>Antes de escrever o terceiro elif por tipo de conector, troque por um dicionário injetado de Protocols. Seu caso de uso nunca mais precisa ser editado quando uma nova fonte entra.</p>
+          <div class="story-foot">
+            <span>Keyword: <code>oop</code></span>
+            <a href="article.html">Ver post →</a>
+          </div>
+        </article>
+
+        <article class="story-card bsky">
+          <span class="eyebrow bsky">@appsec-notes.bsky.social · Há 2h</span>
+          <h3><a href="article.html">A armadilha silenciosa de sanitizar HTML antes de reescrever imagens</a></h3>
+          <p>Sempre rode o sanitizador (nh3) como a ÚLTIMA etapa do pipeline antes do banco. Re-parsear HTML depois de sanitizar é a porta clássica para mXSS.</p>
+          <div class="story-foot">
+            <span>Keyword: <code>arquitetura</code></span>
+            <a href="article.html">Ver post →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Player TTS Persistente (hx-preserve fora do <main> no Django + HTMX) -->
+  <aside id="persistent-audio-player" class="docked-player" aria-label="Player TTS persistente">
+    <div class="docked-player-inner">
+      <button type="button" class="play-circle" aria-label="Pausar ou tocar">▶</button>
+      <div class="audio-track">
+        <div class="docked-title">Ouvindo: Typing Protocols vs ABCs em Python moderno</div>
+        <div class="docked-sub">Piper TTS (pt-BR) · Continua tocando enquanto você navega (hx-preserve) · 01:24 / 04:12</div>
+        <div class="progress-rail"><div class="progress-fill"></div></div>
+      </div>
+      <span class="tag-ok">HTTP Range</span>
+    </div>
+  </aside>
+</body>
+</html>

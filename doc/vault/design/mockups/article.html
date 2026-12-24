@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kindle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedHub — Leitura &amp; Player TTS</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body data-mode="owner">
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span><strong>Protótipo UI/UX</strong> · Tela 4 de 7: Leitura do Conteúdo + TTS (`/items/42/`)</span>
+      <div class="preview-controls">
+        <label for="tts-state-select">Simular TTS:</label>
+        <select id="tts-state-select">
+          <option value="tts-ready">Áudio pronto (streaming)</option>
+          <option value="tts-none">Sem áudio (botão gerar)</option>
+          <option value="tts-pending">Gerando áudio... (polling HTMX)</option>
+          <option value="tts-net-err">Erro de conexão (RF-10 AC-02)</option>
+          <option value="tts-gen-err">Erro texto muito longo (RF-10 AC-03)</option>
+          <option value="tts-demo-miss">Sem áudio no Modo Demo (RF-08 AC-04)</option>
+        </select>
+        <span>| Tema:</span>
+        <button type="button" data-set-theme="kindle" class="active">Kindle Sépia</button>
+        <button type="button" data-set-theme="light">Claro</button>
+        <button type="button" data-set-theme="dark">Noturno</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="demo-banner">
+    <strong>Modo Demo (somente leitura)</strong> — Apenas áudios já pré-gerados no seed podem ser reproduzidos.
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">FeedHub</a>
+      <nav class="nav-links">
+        <a href="index.html">Temas</a>
+        <a href="topic-tabs.html" class="current">Python &amp; Engenharia</a>
+        <a href="manage-sources.html" class="owner-only">Fontes</a>
+        <a href="worker-panel.html" class="owner-only">Worker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container narrow">
+    <p class="subtitle"><a href="topic-tabs.html">← Voltar para Python &amp; Engenharia</a></p>
+
+    <article class="reader-article">
+      <div class="meta-line">
+        <span class="badge rss">RSS · Real Python</span>
+        <span>Idioma: pt-BR</span>
+        <span>Hoje, 08:15</span>
+      </div>
+
+      <h1>Typing Protocols vs ABCs em Python moderno: quando escolher cada um</h1>
+
+      <div class="meta-line">
+        <span>Por <strong>Ana Oliveira</strong></span>
+        <span>· <a href="https://example.com/artigo" target="_blank" rel="noopener noreferrer">Abrir fonte original ↗</a></span>
+      </div>
+
+      <!-- Bloco Player TTS com simulação dos estados -->
+      <section class="tts-box" aria-label="Player de áudio TTS">
+        <div class="tts-head">
+          <strong>Ouvir este artigo (Piper TTS · pt-BR)</strong>
+          <span class="badge">Streaming HTTP Range</span>
+        </div>
+
+        <div id="tts-ready" class="tts-state active">
+          <audio controls preload="none">
+            Seu navegador não suporta reprodução de áudio OGG.
+          </audio>
+          <p class="subtitle">Áudio em cache (`/items/42/audio/stream/` via X-Accel-Redirect · OGG leve).</p>
+        </div>
+
+        <div id="tts-none" class="tts-state">
+          <div class="actions-row">
+            <button type="button" class="btn">Gerar áudio (pt-BR)</button>
+            <span class="subtitle">Gera uma vez em segundo plano na fila <code>tts_jobs</code> e fica em cache.</span>
+          </div>
+        </div>
+
+        <div id="tts-pending" class="tts-state">
+          <div class="alert warn">
+            <strong>Gerando áudio no homelab...</strong> O player aparecerá automaticamente assim que o Piper finalizar (polling HTMX a cada 2s).
+          </div>
+        </div>
+
+        <div id="tts-net-err" class="tts-state">
+          <div class="alert err">
+            <strong>Conexão interrompida durante a reprodução.</strong> Verifique sua rede e clique em tentar novamente (tratado pelo <code>player.js</code> local sem quebrar a página).
+          </div>
+        </div>
+
+        <div id="tts-gen-err" class="tts-state">
+          <div class="alert err">
+            <strong>Não foi possível gerar o áudio:</strong> este artigo excede o limite máximo de 30.000 caracteres para síntese TTS.
+          </div>
+        </div>
+
+        <div id="tts-demo-miss" class="tts-state">
+          <p class="subtitle">Áudio indisponível para este artigo no Modo Demo (geração sob demanda restrita à instância privada do dono).</p>
+        </div>
+      </section>
+
+      <!-- Corpo do artigo sanitizado com nh3 (envolto em hx-disable na implementação real) -->
+      <div class="reader-body">
+        <p>
+          Ao desenhar sistemas em Python com foco em manutenibilidade e testabilidade, separar o domínio das bibliotecas externas evita que uma troca de banco de dados ou cliente HTTP obrigue reescrever regras centrais do negócio.
+        </p>
+
+        <blockquote>
+          "Prefira contratos pequenos na fronteira do domínio: quando o caso de uso depende apenas de um Protocol, testar o fluxo completo leva milissegundos."
+        </blockquote>
+
+        <p>
+          Com <code>typing.Protocol</code>, qualquer adaptador na camada de infraestrutura que implemente os métodos esperados cumpre o contrato sem herança obrigatória. Já o type-checker estático (como <code>mypy</code>) garante no CI que assinaturas, argumentos e retornos batem antes do código subir.
+        </p>
+
+        <figure class="article-figure">
+          <div>[ Imagem local convertida para WebP · <code>/media/images/550e8400-e29b-41d4-a716-446655440000.webp</code> ]</div>
+          <figcaption>Figura 1 — Fluxo de dependência apontando da Infraestrutura e Entrada para o Domínio.</figcaption>
+        </figure>
+
+        <p>
+          Para leituras longas como esta, a combinação de fundo amarelado estilo papel Kindle, fonte serifada com entrelinha generosa e coluna limitada a cerca de 66 caracteres reduz drasticamente a fadiga visual no desktop e no celular.
+        </p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
