@@ -30,4 +30,5 @@ atualizado: 2026-12-23
 
 ## historico/retrospectivas
 - [[historico/retrospectivas/fase-3|fase-3]]
+- [[historico/retrospectivas/fase-4|fase-4]]
 
