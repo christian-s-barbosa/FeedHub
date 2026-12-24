@@ -45,7 +45,7 @@ status: em uso
 ### PQ-07 — Como identificar o tema com um perfil do BlueSky?
 - **Status:** Resolvida
 - **Impactos:** RF-03, RF-05
-- **Decisão:** vínculo por **palavras-chave** (MVP); evoluir para **embeddings/similaridade semântica** com o RAG (RF-12). Não treinar classifier no MVP.
+- **Decisão:** vínculo por **palavras-chave** (MVP) casando apenas contra os temas ligados àquela fonte em `topic_sources` (posts sem match são descartados); evoluir para **embeddings/similaridade semântica** com o RAG (RF-12). Não treinar classifier no MVP.
 
 ### PQ-08 — Interações no BlueSky (threads/fio)
 - **Status:** Resolvida
@@ -60,7 +60,7 @@ status: em uso
 ### PQ-10 — Proteção contra abuso na instância demo pública
 - **Status:** Resolvida
 - **Impactos:** RF-08, RF-10, RF-13
-- **Decisão:** isolamento físico na **AWS EC2** (zero rota pro homelab) + **Security Groups** + **rate-limit** no nginx + `DEMO_MODE=true` (somente leitura, painel operacional `RF-13` desabilitado, escrita bloqueada, mini-worker restrito a 2–3 fontes públicas com retenção de 7 dias e **TTS apenas de áudios pré-gerados no *seed***, sem Piper rodando na demo).
+- **Decisão:** isolamento físico na **AWS EC2** (zero rota pro homelab) + **Security Groups** (`80/443`, sem porta 22 — acesso via SSM) + **rate-limit** no nginx + `DEMO_MODE=true` (allowlist *Fail-Closed* no middleware e rotas privadas não montadas, execução pontual 1x/dia via cron apenas para 2–3 fontes públicas RSS/Bluesky com retenção de 7 dias e **TTS apenas de áudios pré-gerados no *seed***, sem Piper na demo).
 
 ### PQ-11 — Como servir o áudio do TTS (download vs streaming)
 - **Status:** Resolvida

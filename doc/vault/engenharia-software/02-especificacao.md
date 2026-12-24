@@ -158,7 +158,7 @@ Critérios de aceite (o foco é na **publicação e isolamento dos ambientes**):
 | AC-04 | Dada a instância demo na AWS, **quando** ocorre qualquer requisição nela, **então** não há nenhuma conexão ou dependência de rede com o homelab nem acesso aos dados pessoais do dono.                                    |
 
 
-> Modelo: 3 caminho feliz + 1 caso de erro. Um AC por comportamento; variação de quantidade vai para os testes (fase 6).
+> Modelo: 2 caminhos felizes + 2 cenários de isolamento. Um AC por comportamento; variação de quantidade vai para os testes (fase 6).
 
 ### RF-10 — Ouvir os textos como áudio: TTS gerado no backend + player próprio
 
@@ -170,13 +170,10 @@ Critérios de aceite (o foco é na **geração e reprodução** do áudio via st
 | ----- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | AC-01 | Dado o usuário em um **conteúdo** (artigo, discussão ou post), **quando** clica para escutar, **então** o áudio é **reproduzido via streaming** (começa a tocar sem baixar o arquivo todo). |
 | AC-02 | Dado o usuário escutando, **quando** a conexão cai, **então** o sistema mostra uma mensagem de erro de conexão (sem quebrar a página).  |
-
-
-
 | AC-03 | Dado que o dono aciona "ouvir", **quando** a geração do TTS falha (texto muito longo ou erro no backend), **então** o sistema informa o erro e **não** reproduz o áudio. |
 | AC-04 | Dado um **visitante** na instância demo (`DEMO_MODE=true`), **quando** acessa um artigo com áudio já pré-gerado/cacheado, **então** consegue reproduzir via streaming; **quando** o áudio não está cacheado, **não** dispara geração no backend. |
 
-> Modelo: 1 caminho feliz + 2 casos de erro. Um AC por comportamento; variação de quantidade vai para os testes (fase 6).
+> Modelo: 2 caminhos felizes (homelab + demo cache) + 2 casos de erro. Um AC por comportamento; variação de quantidade vai para os testes (fase 6).
 
 ### RF-13 — Painel de status do agendador/worker
 
