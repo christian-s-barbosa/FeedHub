@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kindle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedHub — Gerenciar Fontes</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body data-mode="owner">
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span><strong>Protótipo UI/UX</strong> · Tela 6 de 7: Gestão de Fontes (`/manage/sources/` — N:N PQ-09)</span>
+      <div class="preview-controls">
+        <a href="index.html">← Home</a>
+        <span>| Tema:</span>
+        <button type="button" data-set-theme="kindle" class="active">Kindle Sépia</button>
+        <button type="button" data-set-theme="light">Claro</button>
+        <button type="button" data-set-theme="dark">Noturno</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">FeedHub</a>
+      <nav class="nav-links">
+        <a href="index.html">Temas</a>
+        <a href="manage-topics.html">Gerenciar Temas</a>
+        <a href="manage-sources.html" class="current">Fontes</a>
+        <a href="worker-panel.html">Worker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Gerenciar Fontes</h1>
+        <p class="subtitle">Cada fonte (RSS, Subreddit ou Perfil Bluesky) pode alimentar um ou mais temas (relação N:N).</p>
+      </div>
+      <a class="btn secondary" href="worker-panel.html">Ver Painel do Worker →</a>
+    </div>
+
+    <div class="split-manage">
+      <section class="card">
+        <h2>Nova / Editar Fonte</h2>
+        <form action="#" method="post">
+          <div class="form-group">
+            <label for="src-type">Tipo de fonte</label>
+            <select id="src-type">
+              <option value="rss">RSS / Atom (notícias)</option>
+              <option value="reddit">Reddit (subreddit)</option>
+              <option value="bluesky">Bluesky (perfil)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="src-name">Nome amigável</label>
+            <input id="src-name" type="text" placeholder="Ex.: Real Python">
+          </div>
+
+          <div class="form-group">
+            <label for="src-id">Identificador (URL / subreddit / handle)</label>
+            <input id="src-id" type="text" placeholder="https://realpython.com/atom.xml">
+            <span class="form-help">RSS validado via http_guard (timeout 3s); Reddit sem "r/"; Bluesky sem "@".</span>
+          </div>
+
+          <div class="form-group">
+            <label for="src-lang">Idioma padrão (para Piper TTS)</label>
+            <select id="src-lang">
+              <option value="pt-BR">Português (pt-BR)</option>
+              <option value="en">Inglês (en)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="src-interval">Frequência de atualização (minutos)</label>
+            <input id="src-interval" type="number" min="15" max="10080" value="720">
+            <span class="form-help">Padrões: Bluesky 60 · RSS 720 (2x/dia) · Reddit 1440 (1x/dia).</span>
+          </div>
+
+          <div class="form-group">
+            <label>Temas vinculados (N:N)</label>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" checked> Python &amp; Engenharia</label>
+              <label><input type="checkbox"> Segurança &amp; Cloud</label>
+              <label><input type="checkbox"> IA &amp; Sistemas Distribuídos</label>
+              <label><input type="checkbox"> Homelab &amp; Self-Hosting</label>
+            </div>
+          </div>
+
+          <button class="btn" type="submit">Salvar Fonte</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Fontes Cadastradas (4)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Fonte</th>
+                <th>Tipo / Idioma</th>
+                <th>Temas</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Fonte">
+                  <strong>Real Python</strong>
+                  <span class="subtitle">realpython.com/atom.xml · 12h</span>
+                </td>
+                <td data-label="Tipo / Idioma"><div class="actions-row"><span class="badge rss">RSS</span> <span class="badge">en</span></div></td>
+                <td data-label="Temas">Python, IA</td>
+                <td data-label="Status"><div><span class="badge ok">Ativa</span></div></td>
+                <td data-label="Ações" class="actions-row">
+                  <button type="button" class="btn secondary small">Editar</button>
+                  <button type="button" class="btn danger small">Excluir</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Fonte">
+                  <strong>r/django</strong>
+                  <span class="subtitle">django · 24h</span>
+                </td>
+                <td data-label="Tipo / Idioma"><div class="actions-row"><span class="badge reddit">Reddit</span> <span class="badge">en</span></div></td>
+                <td data-label="Temas">Python</td>
+                <td data-label="Status"><div><span class="badge ok">Ativa</span></div></td>
+                <td data-label="Ações" class="actions-row">
+                  <button type="button" class="btn secondary small">Editar</button>
+                  <button type="button" class="btn danger small">Excluir</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Fonte">
+                  <strong>@django.bsky.social</strong>
+                  <span class="subtitle">django.bsky.social · 1h</span>
+                </td>
+                <td data-label="Tipo / Idioma"><div class="actions-row"><span class="badge bsky">Bluesky</span> <span class="badge">en</span></div></td>
+                <td data-label="Temas">Python</td>
+                <td data-label="Status"><div><span class="badge ok">Ativa</span></div></td>
+                <td data-label="Ações" class="actions-row">
+                  <button type="button" class="btn secondary small">Editar</button>
+                  <button type="button" class="btn danger small">Excluir</button>
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Fonte">
+                  <strong>Portal Quebrado</strong>
+                  <span class="subtitle">site-antigo.example/rss · 12h</span>
+                </td>
+                <td data-label="Tipo / Idioma"><div class="actions-row"><span class="badge rss">RSS</span> <span class="badge">pt-BR</span></div></td>
+                <td data-label="Temas">Segurança</td>
+                <td data-label="Status"><div><span class="badge err">Quarentena</span></div></td>
+                <td data-label="Ações" class="actions-row">
+                  <a class="btn small" href="worker-panel.html">Ver erro</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kindle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedHub — Login</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body data-mode="owner">
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span><strong>Protótipo UI/UX</strong> · Tela 1 de 7: Login (`/login` — somente Homelab)</span>
+      <div class="preview-controls">
+        <a href="index.html">← Voltar à Home</a>
+        <span>| Tema:</span>
+        <button type="button" data-set-theme="kindle" class="active">Kindle Sépia</button>
+        <button type="button" data-set-theme="light">Claro</button>
+        <button type="button" data-set-theme="dark">Noturno</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container auth-wrap">
+    <section class="card">
+      <div class="page-head">
+        <div>
+          <h1>FeedHub</h1>
+          <p class="subtitle">Acesso privado do dono (Homelab via Tailscale HTTPS).</p>
+        </div>
+      </div>
+
+      <div class="alert err" role="alert">
+        Credenciais inválidas. Verifique usuário e senha.
+      </div>
+
+      <form action="index.html" method="get">
+        <div class="form-group">
+          <label for="username">Usuário</label>
+          <input id="username" name="username" type="text" autocomplete="username" placeholder="christian">
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••••••">
+        </div>
+
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

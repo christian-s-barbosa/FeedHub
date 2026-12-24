@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="kindle">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FeedHub — Painel do Worker</title>
+  <link rel="stylesheet" href="theme.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body data-mode="owner">
+  <div class="preview-bar">
+    <div class="preview-bar-inner">
+      <span><strong>Protótipo UI/UX</strong> · Tela 7 de 7: Painel do Worker (`/manage/worker/` — RF-13)</span>
+      <div class="preview-controls">
+        <a href="index.html">← Home</a>
+        <span>| Tema:</span>
+        <button type="button" data-set-theme="kindle" class="active">Kindle Sépia</button>
+        <button type="button" data-set-theme="light">Claro</button>
+        <button type="button" data-set-theme="dark">Noturno</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">FeedHub</a>
+      <nav class="nav-links">
+        <a href="index.html">Temas</a>
+        <a href="manage-topics.html">Gerenciar Temas</a>
+        <a href="manage-sources.html">Fontes</a>
+        <a href="worker-panel.html" class="current">Worker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Painel do Worker &amp; Agendador</h1>
+        <p class="subtitle">Monitoramento dos 2 workers `procrastinate` (`ingestion` e `tts_jobs`) e status de coleta por fonte.</p>
+      </div>
+      <span class="badge">Alerta de inatividade: &gt; 5 min sem heartbeat</span>
+    </div>
+
+    <!-- Saúde dos 2 workers -->
+    <section class="worker-grid">
+      <div class="card">
+        <div class="meta-line">
+          <strong>Worker: <code>ingestion</code></strong>
+          <span class="badge ok">Ativo</span>
+        </div>
+        <p class="subtitle">Último heartbeat: há 22 segundos · Concorrência: 1</p>
+      </div>
+
+      <div class="card">
+        <div class="meta-line">
+          <strong>Worker: <code>tts_jobs</code> (Piper)</strong>
+          <span class="badge err">Inativo (alerta!)</span>
+        </div>
+        <p class="subtitle">Último heartbeat: há 14 minutos — verifique o container no CasaOS (RF-13 AC-03).</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Status das Fontes (<code>source_runs</code>)</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fonte</th>
+              <th>Status</th>
+              <th>Última execução</th>
+              <th>Próxima</th>
+              <th>Falhas seg.</th>
+              <th>Último erro (sanitizado)</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Fonte"><div><strong>Real Python</strong> <span class="badge rss">RSS</span></div></td>
+              <td data-label="Status"><div><span class="badge ok">ok</span></div></td>
+              <td data-label="Última execução">Hoje, 08:15</td>
+              <td data-label="Próxima">Hoje, 20:15</td>
+              <td data-label="Falhas seguidas">0</td>
+              <td data-label="Último erro">—</td>
+              <td data-label="Ação">—</td>
+            </tr>
+            <tr>
+              <td data-label="Fonte"><div><strong>r/django</strong> <span class="badge reddit">Reddit</span></div></td>
+              <td data-label="Status"><div><span class="badge warn">error</span></div></td>
+              <td data-label="Última execução">Hoje, 07:00</td>
+              <td data-label="Próxima">Retry em 5 min</td>
+              <td data-label="Falhas seguidas">1</td>
+              <td data-label="Último erro"><code>RateLimitError: HTTP 429 (retry agendado)</code></td>
+              <td data-label="Ação">—</td>
+            </tr>
+            <tr>
+              <td data-label="Fonte"><div><strong>@django.bsky.social</strong> <span class="badge bsky">Bluesky</span></div></td>
+              <td data-label="Status"><div><span class="badge">idle</span></div></td>
+              <td data-label="Última execução">Ainda não rodou</td>
+              <td data-label="Próxima">Em breve</td>
+              <td data-label="Falhas seguidas">0</td>
+              <td data-label="Último erro">—</td>
+              <td data-label="Ação">—</td>
+            </tr>
+            <tr>
+              <td data-label="Fonte"><div><strong>Portal Quebrado</strong> <span class="badge rss">RSS</span></div></td>
+              <td data-label="Status"><div><span class="badge err">quarantined</span></div></td>
+              <td data-label="Última execução">Ontem, 20:00</td>
+              <td data-label="Próxima">Pausada</td>
+              <td data-label="Falhas seguidas">5</td>
+              <td data-label="Último erro"><code>CircuitBreaker: 5 falhas consecutivas (HTTP 503)</code></td>
+              <td data-label="Ação" class="actions-row">
+                <form action="#" method="post">
+                  <button type="submit" class="btn small">Reativar</button>
+                </form>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
